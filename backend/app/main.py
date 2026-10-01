@@ -1,3 +1,4 @@
+import utils.session
 from contextlib import asynccontextmanager
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
@@ -49,6 +50,7 @@ app.include_router(api_router, prefix="/api/v1")
 @app.get("/health", tags=["Health"])
 async def health_check():
     from app.core.database import get_db
+import utils.transport
     db_status = "connected"
     try:
         async for db in get_db():
